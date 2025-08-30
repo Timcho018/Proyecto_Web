@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>COSMOS GAMING</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="main">
+  <header class="hero">
+    <nav class="nav-bar">
+      <h1>COSMOS GAMING</h1>
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#pedidos">Pedidos</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <h2>Great Games, Epic Plays</h2>
+      <p>Donde cada partida comienza</p>
+    </div>
+  </header>
+
+<section id="productos" class="productos">
+  <h2>DESTACADOS</h2>
+  
+  <div class="carousel-container">
+    <div class="carousel-wrapper" id="carouselWrapper">
+      
+      <!-- 1 -->
+      <div class="carousel-slide">
+        <div class="card">
+        <img src="img/crash.jpg" alt="Crash Team Racing">
+        <h3>Crash Team Racing</h3>
+        <button class="btn-glow">Agregar</button>
+      </div>
+
+      <div class="card">
+        <img src="img/fifa.webp" alt="EA SPORTS FC 25">
+        <h3>EA SPORTS FC 25</h3>
+        <button class="btn-glow">Agregar</button>
+      </div>
+
+      <div class="card">
+        <img src="img/mortal_kombat.jpg" alt="Mortal Kombat 1">
+        <h3>Mortal Kombat 1</h3>
+        <button class="btn-glow">Agregar</button>
+      </div>
+      <div class="card">
+          <img src="img/Resident_Evil_4.webp" alt="Resident Evil 4">
+          <h3>Resident Evil 4</h3>
+          <p>S/10.00</p>
+          <button class="btn-glow">Agregar</button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="carousel-slide">
+        <div class="card">
+          <img src="img/gearsofwar.webp" alt="Gears of War">
+          <h3>Gears of War</h3>
+          <p>S/10.00</p>
+          <button class="btn-glow">Agregar</button>
+        </div>
+        <div class="card">
+          <img src="img/gta.jpg" alt="GTA 5-Gran Theft Auto">
+          <h3>GTA 5-Gran Theft Auto</h3>
+          <p>S/10.00</p>
+          <button class="btn-glow">Agregar</button>
+        </div>
+        <div class="card">
+          <img src="img/Hogwarts.jpg" alt="Hogwarts Legacy">
+          <h3>Hogwarts Legacy</h3>
+          <p>S/10.00</p>
+          <button class="btn-glow">Agregar</button>
+        </div>
+        <div class="card">
+          <img src="img/red_dead_2.jpg" alt="Red Dead II">
+          <h3>Red Dead II</h3>
+          <p>S/10.00</p>
+          <button class="btn-glow">Agregar</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-prev" onclick="prevSlide()">❮</button>
+    <button class="carousel-next" onclick="nextSlide()">❯</button>
+  </div>
+
+
+  <div class="carousel-indicators">
+    <span class="dot active" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+  </div>
+</section>
+
+
+<script>
+let slideIndex = 0;
+
+function nextSlide() {
+  slideIndex = (slideIndex + 1) % 2;
+  updateCarousel();
+}
+
+function prevSlide() {
+  slideIndex = (slideIndex - 1 + 2) % 2;
+  updateCarousel();
+}
+
+function currentSlide(n) {
+  slideIndex = n - 1;
+  updateCarousel();
+}
+
+function updateCarousel() {
+  const wrapper = document.getElementById('carouselWrapper');
+  const dots = document.querySelectorAll('.dot');
+  
+  wrapper.style.transform = `translateX(-${slideIndex * 100}%)`;
+  
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === slideIndex);
+  });
+}
+</script>
+  <section class="promo">
+    <h2>20% de descuento en tu primer pedido</h2>
+    <p>¡Aprovecha nuestra promoción especial!</p>
+    <a class="btn" href="#pedidos">Pedir ahora</a>
+  </section>
+
+  <section class="explore">
+    <h2>Explore More</h2>
+    <div class="tabs">
+      <button class="active">Panes</button>
+      <button>Pizzas</button>
+      <button>Piononos</button>
+      <button>Tortas</button>
+      <button>Postres</button>
+      <button>Bizcochos</button>
+    </div>
+  
+    <div class="gallery">
+      <div class="grid-productos">
+          <div class="card">        
+              <img src="img/pionono.jpg" alt="Piononos">    
+          </div>
+          <div class="card">
+            <img src="img/bizcocho.jpg" alt="Bizcochos">
+          </div>
+          <div class="card">
+            <img src="img/piedemanzana.jpg" alt="Postres">
+          </div>
+          <div class="card">
+            <img src="img/pizzascaseras.jpg" alt="Pizzas">
+          </div>
+          <div class="card">
+            <img src="img/pan.jpg" alt="Panes">
+          </div>
+          <div class="card">
+            <img src="img/tortahelada.jpg" alt="Tortas">
+          </div>
+      </div>
+  </div>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>Panadería familiar con recetas tradicionales y pasión por el pan y la pastelería.</p>
+  </section>
+
+  <section id="pedidos">
+    <h2>Haz tu Pedido</h2>
+    <form>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre">
+
+      <label for="producto">Producto:</label>
+      <input type="text" id="producto" name="producto">
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" name="cantidad" min="1">
+
+      <input type="submit" value="Enviar Pedido">
+    </form>
+  </section>
+</div>
+
+<div class="footer">
+    <div class="bubbles">
+        <div class="bubble" style="--size:2.6rem; --distance:9.5rem; --position:103%; --time:2.1s; --delay:-2.4s;"></div>
+        <div class="bubble" style="--size:2.8rem; --distance:9.3rem; --position:36%; --time:2.7s; --delay:-2.7s;"></div>
+        <div class="bubble" style="--size:4.6rem; --distance:7.8rem; --position:84%; --time:2.2s; --delay:-2.7s;"></div>
+        <div class="bubble" style="--size:2.3rem; --distance:8.7rem; --position:55%; --time:2.1s; --delay:-2.8s;"></div>
+        <div class="bubble" style="--size:5.5rem; --distance:8.8rem; --position:72%; --time:3.1s; --delay:-3.4s;"></div>
+        <div class="bubble" style="--size:4.2rem; --distance:6.3rem; --position:44%; --time:3.1s; --delay:-2.3s;"></div>
+        <div class="bubble" style="--size:5.3rem; --distance:6.2rem; --position:75%; --time:3.9s; --delay:-2.9s;"></div>
+        <div class="bubble" style="--size:2.6rem; --distance:8.4rem; --position:9%; --time:3.4s; --delay:-3.7s;"></div>
+        <div class="bubble" style="--size:4.9rem; --distance:6.8rem; --position:64%; --time:2.8s; --delay:-3.6s;"></div>
+        <div class="bubble" style="--size:4.9rem; --distance:8.8rem; --position:0%; --time:3.2s; --delay:-3.6s;"></div>
+        <div class="bubble" style="--size:5.2rem; --distance:9.0rem; --position:30%; --time:3.7s; --delay:-2.3s;"></div>
+        <div class="bubble" style="--size:4.1rem; --distance:6.8rem; --position:42%; --time:3.1s; --delay:-2.5s;"></div>
+        <div class="bubble" style="--size:3.1rem; --distance:8.1rem; --position:75%; --time:2.4s; --delay:-2.5s;"></div>
+        <div class="bubble" style="--size:3.9rem; --distance:8.9rem; --position:-4%; --time:2.2s; --delay:-2.6s;"></div>
+        <div class="bubble" style="--size:3.2rem; --distance:7.2rem; --position:16%; --time:3.0s; --delay:-2.3s;"></div>
+        <div class="bubble" style="--size:4.3rem; --distance:6.0rem; --position:6%; --time:2.5s; --delay:-3.3s;"></div>
+        <div class="bubble" style="--size:4.8rem; --distance:7.2rem; --position:98%; --time:3.7s; --delay:-2.5s;"></div>
+        <div class="bubble" style="--size:4.1rem; --distance:9.9rem; --position:82%; --time:2.6s; --delay:-2.8s;"></div>
+        <div class="bubble" style="--size:2.6rem; --distance:9.7rem; --position:81%; --time:2.5s; --delay:-3.4s;"></div>
+        <div class="bubble" style="--size:2.1rem; --distance:7.1rem; --position:30%; --time:3.1s; --delay:-2.2s;"></div>
+    </div>
+    <div class="content">
+        <div>
+            <h3 style="color: white; margin-bottom: 1rem;">Cosmos Gaming</h3>
+            <p style="margin-bottom: 0.5rem;">📍 Av. Principal 123, Lima</p>
+            <p style="margin-bottom: 0.5rem;">📞 +51 987 654 321</p>
+            <p style="margin-bottom: 0.5rem;">✉️ CosmosGaming@gmail.com</p>
+            <p style="margin-top: 1rem; font-size: 0.7rem;">© 2025 Cosmos Gaming. Tu próxima aventura está a un clic.</p>
+        </div>
+        <div>
+            <div class="image"></div>
+            <p><b>Síguenos</b></p>
+            <p>Facebook | Instagram</p>
+            <p>WhatsApp: 987-654-321</p>
+        </div>
+    </div>
+</div>
+
+<svg style="position:fixed; top:100vh">
+    <defs>
+        <filter id="blob">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="blob"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="blob" operator="atop"></feComposite>
+        </filter>
+    </defs>
+</svg>
+
+</body>
+</html>   
